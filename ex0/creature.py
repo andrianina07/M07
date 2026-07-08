@@ -7,41 +7,40 @@ class Creature(ABC):
         self.type = type
 
     @abstractmethod
-    def attack(self) -> str:
+    def attack(self) -> None:
         pass
 
     def describe(self) -> str:
-        return (f"{self.name} is a {self.type} Type Creature")
+        return (f"{self.name} is a {self.type} type Creature")
 
 
 class Flameling(Creature):
-    def __init__(self, name: str, type: str) -> None:
-        super.__init__()
+    def __init__(self, name, type):
+        super().__init__(name, type)
 
-    def attack(self) -> str:
-        return ("Flameling uses Ember!")
+    def attack(self) -> None:
+        print("Flameling uses Ember!")
 
 
 class Pyrodon(Creature):
     def __init__(self, name: str, type: str) -> None:
-        super.__init__()
+        super().__init__(name, type)
 
-    def attack(self) -> str:
-        return ("Pyrodon uses Flamethrower!")
+    def attack(self) -> None:
+        print("Pyrodon uses Flamethrower!")
 
 
 class Aquabub(Creature):
     def __init__(self, name: str, type: str) -> None:
-        super.__init__()
+        super().__init__(name, type)
 
-    def attack(self) -> str:
-        return ("Aquabub uses Water Gun!")
+    def attack(self) -> None:
+        print("Aquabub uses Water Gun!")
 
 
 class Torrago(Creature):
     def __init__(self, name: str, type: str) -> None:
-        super.__init__()
+        super().__init__(name, type)
 
-    def attack(self) -> str:
-        return ("Torragon uses Hydro Pump!")
-
+    def attack(self) -> None:
+        print("Torragon uses Hydro Pump!")
