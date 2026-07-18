@@ -3,13 +3,12 @@ from abc import ABC, abstractmethod
 
 class TransformCapability(ABC):
     def __init__(self) -> None:
-        self.transformed: bool = False
+        self.is_transformed = False
 
     @abstractmethod
-    def transform(self) -> None:
-        self.transformed = True
-        print("")
+    def transform(self) -> str:
+        pass
 
     @abstractmethod
-    def revert(self) -> None:
-        self.transformed = False
+    def revert(self) -> str:
+        pass
