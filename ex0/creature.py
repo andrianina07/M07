@@ -5,6 +5,7 @@ class Creature(ABC):
     def __init__(self, name: str, type: str) -> None:
         self.name = name
         self.type = type
+        super().__init__()
 
     @abstractmethod
     def attack(self) -> None:

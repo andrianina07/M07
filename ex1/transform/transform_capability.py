@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 class TransformCapability(ABC):
     def __init__(self) -> None:
         self.is_transformed = False
+        super().__init__()
 
     @abstractmethod
     def transform(self) -> str:

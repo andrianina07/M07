@@ -1,4 +1,4 @@
-from .healing_creature_factory import HealingCreatureFactory
+from .heal import HealingCreatureFactory
 
 
 __all__ = ["HealingCreatureFactory"]

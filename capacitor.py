@@ -1,4 +1,5 @@
-from ex1 import HealingCreatureFactory
+from ex1.heal import HealingCreatureFactory
+from ex1.transform import TransformCreatureFactory
 
 
 if __name__ == "__main__":
@@ -13,4 +14,20 @@ if __name__ == "__main__":
     bloomelle = healing.create_evolved()
     print(bloomelle.describe())
     bloomelle.attack()
-    sproutling.heal()
+    bloomelle.heal()
+    print("\nTesting Creature with transform capability")
+    transform = TransformCreatureFactory()
+    shiftling = transform.create_base()
+    print(" base:")
+    print(shiftling.describe())
+    shiftling.attack()
+    shiftling.transform()
+    shiftling.attack()
+    shiftling.revert()
+    morphagon = transform.create_evolved()
+    print(" evolved:")
+    print(morphagon.describe())
+    morphagon.attack()
+    morphagon.transform()
+    morphagon.attack()
+    morphagon.revert()
