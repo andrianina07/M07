@@ -47,13 +47,16 @@ if __name__ == "__main__":
     sproutling = HealingCreatureFactory()
     aquahub = AquaFactory()
     shiftling = TransformCreatureFactory()
-    first_basic_battle = [(flameling, NormalStrategy()),
-                          (sproutling, DefensiveStrategy())]
-    second_basic_battle = [(flameling, AggressiveStrategy()),
-                           (sproutling, DefensiveStrategy())]
-    multiple_battle = [(aquahub, NormalStrategy()),
-                       (sproutling, DefensiveStrategy()),
-                       (shiftling, AggressiveStrategy())]
+    normal = NormalStrategy()
+    defense = DefensiveStrategy()
+    aggressive = AggressiveStrategy()
+    first_basic_battle = [(flameling, normal),
+                          (sproutling, defense)]
+    second_basic_battle = [(flameling, aggressive),
+                           (sproutling, defense)]
+    multiple_battle = [(aquahub, normal),
+                       (sproutling, defense),
+                       (shiftling, aggressive)]
     all_battle = [first_basic_battle, second_basic_battle, multiple_battle]
     for i in range(0, len(all_battle)):
         tournament_printer(i, all_battle[i])

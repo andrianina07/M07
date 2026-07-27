@@ -5,10 +5,10 @@ def check_factory(obj: FlameFactory | AquaFactory):
     print("Testing factory")
     base = obj.create_base()
     print(f"{base.describe()}")
-    base.attack()
+    print(base.attack())
     evolved = obj.create_evolved()
-    print(f"{evolved.describe()}")
-    evolved.attack()
+    print(evolved.describe())
+    print(evolved.attack())
 
 
 def creature_fight(obj1: FlameFactory, obj2: AquaFactory):
@@ -19,8 +19,8 @@ def creature_fight(obj1: FlameFactory, obj2: AquaFactory):
           " vs.\n"
           f"{aqua.describe()}\n"
           " fight!")
-    flame.attack()
-    aqua.attack()
+    print(flame.attack())
+    print(aqua.attack())
 
 
 if __name__ == "__main__":
@@ -28,6 +28,6 @@ if __name__ == "__main__":
     check_factory(flame_factory)
     print()
     aqua_factory: AquaFactory = AquaFactory()
-    check_factory(flame_factory)
+    check_factory(aqua_factory)
     print()
     creature_fight(flame_factory, aqua_factory)

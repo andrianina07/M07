@@ -3,42 +3,40 @@ from .transform_capability import TransformCapability
 
 
 class Shiftling(Creature, TransformCapability):
-    def __init__(self, name, type):
+    def __init__(self, name: str, type: str):
         super().__init__(name, type)
 
-    def transform(self):
+    def transform(self) -> str:
         if not self.is_transformed:
             self.is_transformed = True
-            print(f"{self.name} shifts into a sharper form!")
+        return f"{self.name} shifts into a sharper form!"
 
-    def revert(self):
+    def revert(self) -> str:
         if self.is_transformed:
             self.is_transformed = False
-            print(f"{self.name} returns to normal.")
+        return f"{self.name} returns to normal."
 
-    def attack(self):
+    def attack(self) -> str:
         if self.is_transformed:
-            print(f"{self.name} performs a boosted strike!")
-        else:
-            print(f"{self.name} attacks normally.")
+            return f"{self.name} performs a boosted strike!"
+        return f"{self.name} attacks normally."
 
 
 class Morphagon(Creature, TransformCapability):
-    def __init__(self, name, type):
+    def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def transform(self):
+    def transform(self) -> str:
         if not self.is_transformed:
             self.is_transformed = True
-            print(f"{self.name} morphs into a dragonic battle form!")
+        return f"{self.name} morphs into a dragonic battle form!"
 
-    def revert(self):
+    def revert(self) -> str:
         if self.is_transformed:
             self.is_transformed = False
-            print(f"{self.name} stabilizes its form.")
+        return f"{self.name} stabilizes its form."
 
-    def attack(self):
+    def attack(self) -> str:
         if self.is_transformed:
-            print(f"{self.name} unleashes a devastating morph strike!")
-        else:
-            print(f"{self.name} attacks normally.")
+            return f"{self.name} unleashes a devastating morph strike!"
+        return f"{self.name} attacks normally."

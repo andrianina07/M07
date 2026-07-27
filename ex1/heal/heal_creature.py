@@ -3,22 +3,22 @@ from .heal_capability import HealCapability
 
 
 class Sproutling(Creature, HealCapability):
-    def __init__(self, name, type):
+    def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def attack(self) -> None:
-        print(f"{self.name} uses Vine Whip!")
+    def attack(self) -> str:
+        return f"{self.name} uses Vine Whip!"
 
-    def heal(self):
-        print(f"{self.name} heals itself for a small amount")
+    def heal(self) -> str:
+        return f"{self.name} heals itself for a small amount"
 
 
 class Bloomelle(Creature, HealCapability):
-    def __init__(self, name, type):
+    def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def attack(self) -> None:
-        print(f"{self.name} uses Petal Dance!")
+    def attack(self) -> str:
+        return f"{self.name} uses Petal Dance!"
 
-    def heal(self):
-        print(f"{self.name} heals itself and others for a large amount")
+    def heal(self) -> str:
+        return f"{self.name} heals itself and others for a large amount"

@@ -11,45 +11,45 @@ class BattleStrategy(ABC):
         pass
 
     @abstractmethod
-    def is_valid(self, creature: Creature) -> None:
+    def is_valid(self, creature: Creature) -> bool:
         pass
 
 
 class NormalStrategy(BattleStrategy):
-    def is_valid(self, creature: Creature):
+    def is_valid(self, creature: Creature) -> bool:
         if hasattr(creature, "attack"):
             return True
         return False
 
-    def act(self, creature: Creature):
-        creature.attack()
+    def act(self, creature: Creature) -> None:
+        print(creature.attack())
 
 
 class AggressiveStrategy(BattleStrategy):
-    def is_valid(self, creature: Creature):
+    def is_valid(self, creature: Creature) -> bool:
         return hasattr(creature, "transform")
 
-    def act(self, creature: Creature):
+    def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
             raise Exception("Battle error, aborting tournament: "
                             f"Invalid Creature '{creature.name}' "
                             "for this aggressive strategy")
         creature_casting: TransformCapability = cast(TransformCapability,
                                                      creature)
-        creature.attack()
-        creature_casting.transform()
-        creature_casting.revert()
+        print(f"{creature.attack()}\n"
+              f"{creature_casting.transform()}\n"
+              f"{creature_casting.revert()}")
 
 
 class DefensiveStrategy(BattleStrategy):
-    def is_valid(self, creature: Creature):
+    def is_valid(self, creature: Creature) -> bool:
         return hasattr(creature, "heal")
 
-    def act(self, creature: Creature):
+    def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
             raise Exception("Battle error, aborting tournament: "
                             f"Invalid Creature '{creature.name}' "
                             "for this aggressive strategy")
-        creature.attack()
         creature_cast: HealCapability = cast(HealCapability, creature)
-        creature_cast.heal()
+        print(f"{creature.attack()}\n"
+              f"{creature_cast.heal()}")

@@ -8,7 +8,7 @@ class Creature(ABC):
         super().__init__()
 
     @abstractmethod
-    def attack(self) -> None:
+    def attack(self) -> str:
         pass
 
     def describe(self) -> str:
@@ -16,32 +16,32 @@ class Creature(ABC):
 
 
 class Flameling(Creature):
-    def __init__(self, name, type):
+    def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def attack(self) -> None:
-        print("Flameling uses Ember!")
+    def attack(self) -> str:
+        return ("Flameling uses Ember!")
 
 
 class Pyrodon(Creature):
     def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def attack(self) -> None:
-        print("Pyrodon uses Flamethrower!")
+    def attack(self) -> str:
+        return ("Pyrodon uses Flamethrower!")
 
 
 class Aquabub(Creature):
     def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def attack(self) -> None:
-        print("Aquabub uses Water Gun!")
+    def attack(self) -> str:
+        return ("Aquabub uses Water Gun!")
 
 
 class Torrago(Creature):
     def __init__(self, name: str, type: str) -> None:
         super().__init__(name, type)
 
-    def attack(self) -> None:
-        print("Torragon uses Hydro Pump!")
+    def attack(self) -> str:
+        return ("Torragon uses Hydro Pump!")
